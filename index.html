@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فادي أشرف — مطوّر Full-Stack للأنظمة الطبية</title>
+<meta name="description" content="فادي أشرف، مطوّر Full-Stack من أسيوط، مصر. يبني أنظمة طبية: HL7، DICOM، تكامل أجهزة العناية المركزة، WebSockets، ومدفوعات.">
+<meta name="theme-color" content="#06070d">
+<meta property="og:title" content="فادي أشرف — أنظمة طبية لا يُسمح لها أن تفشل">
+<meta property="og:description" content="أربع سنوات من Django، وخمسة أنظمة، ومعظمها في مكان لا يحتمل الخطأ.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/alexandria-900-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="topbar" id="topbar">
+  <a class="mark" href="#top" aria-label="فادي أشرف"><span>ف</span><i>.</i></a>
+  <span class="top-name" data-i18n="top.name">فادي أشرف</span>
+  <nav class="top-nav">
+    <a href="#ch-01" data-i18n="nav.about">عني</a>
+    <a href="#ch-02" data-i18n="nav.work">الأعمال</a>
+    <a href="#ch-08" data-i18n="nav.contact">تواصل</a>
+  </nav>
+  <button class="lang" id="langToggle" type="button" aria-label="Switch language">
+    <span class="lang-opt is-on" data-set="ar">ع</span><span class="lang-sep">/</span><span class="lang-opt" data-set="en">EN</span>
+  </button>
+</header>
+
+<div class="rail" aria-hidden="true">
+  <span class="rail-num" id="railNum">00</span>
+  <span class="rail-track"><i id="railFill"></i></span>
+  <span class="rail-total">08</span>
+</div>
+
+<main id="top">
+
+  <!-- ======================= 00 · OPENING ======================= -->
+  <section class="hero" id="ch-00" data-num="00" data-name="البداية">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker reveal" data-i18n="hero.kicker">مطوّر Full-Stack · أسيوط، مصر</p>
+        <h1 class="hero-name">
+          <span class="n1 reveal" data-i18n="hero.first">فادي</span>
+          <span class="n2 reveal" data-i18n="hero.last">أشرف</span>
+        </h1>
+        <p class="hero-line reveal" data-i18n="hero.line">أبني أنظمة طبية لا يُسمح لها أن <em>تفشل</em>.</p>
+        <p class="hero-sub reveal" data-i18n="hero.sub">أربع سنوات من Django، وخمسة مشاريع، ومعظمها في مكان لا يحتمل الخطأ.</p>
+        <div class="hero-cta reveal">
+          <a class="btn" href="#ch-02" data-i18n="cta.work">ابدأ من الشغل</a>
+          <a class="btn ghost" href="#ch-08" data-i18n="cta.contact">كلّمني</a>
+        </div>
+      </div>
+
+      <figure class="hero-photo reveal">
+        <span class="photo-ghost" aria-hidden="true"></span>
+        <span class="photo-frame">
+          <img src="assets/portrait-duo.jpg" alt="فادي أشرف" width="760" height="1000">
+        </span>
+        <figcaption class="mono"><span data-i18n="hero.cap">أسيوط، مصر — ٢٠٢٦</span></figcaption>
+      </figure>
+    </div>
+
+    <ol class="index">
+      <li class="reveal"><a href="#ch-02"><b>01</b><span data-i18n="idx.1">بلسم</span></a></li>
+      <li class="reveal"><a href="#ch-03"><b>02</b><span data-i18n="idx.2">سلامة</span></a></li>
+      <li class="reveal"><a href="#ch-05"><b>03</b><span data-i18n="idx.3">سترة</span></a></li>
+      <li class="reveal"><a href="#ch-06"><b>04</b><span data-i18n="idx.4">سكنك</span></a></li>
+      <li class="reveal"><a href="#ch-07"><b>05</b><span data-i18n="idx.5">اللابورت</span></a></li>
+    </ol>
+
+    <p class="scroll-cue mono" aria-hidden="true"><span data-i18n="scroll">انزل</span><i></i></p>
+  </section>
+
+  <!-- ======================= 01 · ABOUT ======================= -->
+  <section class="ch" id="ch-01" data-num="01" data-name="من أنا">
+    <div class="ch-num" aria-hidden="true">01</div>
+    <div class="ch-inner">
+      <header class="ch-head">
+        <p class="kicker reveal"><span class="k-num">٠١</span><span class="k-dash"></span><span data-i18n="ch01.kicker">من أنا</span></p>
+        <h2 class="ch-title reveal" data-i18n="ch01.title">باني <em>×</em> مهندس</h2>
+      </header>
+      <div class="ch-body">
+        <p class="lead reveal" data-i18n="ch01.p1">مطوّر Full-Stack من أسيوط، مصر. أمضيت السنوات الأربع الماضية في العمل الطبي غالبًا: منصة عيادات لعميل في السعودية، ونظام إدارة مستشفى في ليبيا لا يزال تحت الصيانة، وعمل التكامل الذي يربط الاثنين بالأجهزة والوصفات والمال.</p>
+        <p class="reveal" data-i18n="ch01.p2">أحب النصف غير اللامع من البرمجة: الواجهة التي يجب أن تطابق جهاز المختبر، والاستشارة التي لا يجوز أن تنقطع في منتصفها، والدفعة التي يجب أن تُطابق الموعد الصحيح. أدواتي الافتراضية Django وPostgreSQL وReact، وأنزل إلى مستوى الجهاز حين يكون الجهاز هو المشكلة.</p>
+        <p class="reveal" data-i18n="ch01.p3">وأنا أيضًا طالب، ولهذا بعض ما هنا مشاريع دراسية: روبوت يتكلم، وسترة سلامة برادار ٦٠ جيجاهرتز بُنيت مع فريق.</p>
+        <dl class="facts reveal">
+          <div><dt class="mono" data-i18n="fact.based">المقر</dt><dd data-i18n="fact.basedV">أسيوط، مصر</dd></div>
+          <div><dt class="mono" data-i18n="fact.exp">الخبرة</dt><dd data-i18n="fact.expV">٤ سنوات</dd></div>
+          <div><dt class="mono" data-i18n="fact.focus">التخصص</dt><dd data-i18n="fact.focusV">أنظمة طبية</dd></div>
+          <div><dt class="mono" data-i18n="fact.status">الحالة</dt><dd data-i18n="fact.statusV">متاح للعمل</dd></div>
+        </dl>
+      </div>
+    </div>
+    <a class="next" href="#ch-02"><span data-i18n="next.lbl">التالي</span><b data-i18n="idx.1">بلسم</b><i>↓</i></a>
+  </section>
+
+  <!-- ======================= 02 · BALSAM ======================= -->
+  <section class="ch alt" id="ch-02" data-num="02" data-name="بلسم">
+    <div class="ch-num" aria-hidden="true">02</div>
+    <div class="ch-inner">
+      <header class="ch-head">
+        <p class="kicker reveal"><span class="k-num">٠٢</span><span class="k-dash"></span><span data-i18n="ch02.kicker">بلسم — منصة عيادات، السعودية</span></p>
+        <h2 class="ch-title reveal" data-i18n="ch02.title">دفعتان، و<em>موعد</em> واحد.</h2>
+        <p class="ch-meta mono reveal" data-i18n="ch02.meta">Full-Stack · قرابة سنة · Django · WebSockets · React · PostgreSQL</p>
+      </header>
+      <div class="ch-body">
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch02.problem">منصة عيادات لعميل في السعودية: الأطباء والمرضى والاستشارات عن بُعد والمدفوعات وتوصيل الدواء في مكان واحد.</p></div>
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch02.built">بنيت نظام إدارة الأطباء وطبقة الاستشارة الحية عبر WebSockets، وربطت بوابة دفع بالبطاقة ونقاط قطاف من STC كوسيلة دفع، ووصلت مسار الوصفة الطبية بشريك صيدليات لتُراجع الوصفة وتُوصّل إلى المريض. وعملت مع عيادات أرضية لإدخال الزيارات المنزلية في النظام نفسه.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch02.hard">نظاما مال وموعد واحد: خصم من البطاقة واستبدال نقاط يجب أن يعودا إلى الاستشارة نفسها.</p></div>
+      </div>
+    </div>
+    <svg class="artifact art-balsam" viewBox="0 0 600 420" aria-hidden="true">
+      <rect x="60" y="60" width="300" height="300" rx="26"/>
+      <rect x="210" y="110" width="300" height="300" rx="26" class="b2"/>
+      <circle cx="210" cy="210" r="9" class="dot"/>
+      <path d="M150 130h150M150 168h110M150 206h130" class="ticks"/>
+      <path d="M270 300h150M270 338h96" class="ticks"/>
+    </svg>
+    <a class="next" href="#ch-03"><span data-i18n="next.lbl">التالي</span><b data-i18n="idx.2">سلامة</b><i>↓</i></a>
+  </section>
+
+  <!-- ======================= 03 · SALAMA ======================= -->
+  <section class="ch" id="ch-03" data-num="03" data-name="سلامة">
+    <div class="ch-num" aria-hidden="true">03</div>
+    <div class="ch-inner">
+      <header class="ch-head">
+        <p class="kicker reveal"><span class="k-num">٠٣</span><span class="k-dash"></span><span data-i18n="ch03.kicker">نظام سلامة — مستشفى عام، ليبيا</span></p>
+        <h2 class="ch-title reveal" data-i18n="ch03.title">الأجهزة لا تتحدث <em>لغتك</em>.</h2>
+        <p class="ch-meta mono reveal" data-i18n="ch03.meta">الخادم والتكامل · قرابة سنتين · HL7 · DICOM · Python · ICU</p>
+      </header>
+      <div class="ch-body">
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch03.problem">نظام إدارة مستشفى عام في ليبيا: الجدولة والسجلات الطبية والأشعة والعناية المركزة.</p></div>
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch03.built">عملي هو طبقة التكامل: واجهات HL7 بين أنظمة لم تُصمم لتتحدث مع بعضها، وDICOM لدراسات الأشعة، وأجهزة بصمة لهوية الطاقم والمرضى، وأجهزة عناية مركزة ترسل قراءاتها لحظيًا.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch03.hard">عتاد المستشفيات قديم ومغلق ولا يعنيه تجريدك البرمجي. إيصال أرقام جهاز إلى شاشة ممرضة، باستمرار ودقة، هو العمل كله.</p></div>
+      </div>
+    </div>
+    <svg class="artifact art-salama" viewBox="0 0 900 240" aria-hidden="true">
+      <path class="ecg" d="M0 140 H150 l14 -8 l10 16 l12 -70 l12 92 l10 -30 H330 H470 l14 -8 l10 16 l12 -70 l12 92 l10 -30 H650 H800 l14 -8 l10 16 l12 -70 l12 92 l10 -30 H900"/>
+    </svg>
+    <a class="next" href="#ch-04"><span data-i18n="next.lbl">التالي</span><b data-i18n="idx.thread">الخيط</b><i>↓</i></a>
+  </section>
+
+  <!-- ======================= 04 · THE THREAD (pinned) ======================= -->
+  <section class="ch-pin" id="ch-04" data-num="04" data-name="الخيط">
+    <div class="pin-inner">
+      <div class="ch-num" aria-hidden="true">04</div>
+      <div class="ch-inner thread-grid">
+        <header class="ch-head">
+          <p class="kicker reveal"><span class="k-num">٠٤</span><span class="k-dash"></span><span data-i18n="ch04.kicker">الخيط</span></p>
+          <h2 class="ch-title reveal" data-i18n="ch04.title">شيء يجب أن يعمل <em>الآن</em>.</h2>
+        </header>
+        <div class="ch-body">
+          <p class="lead reveal" data-i18n="ch04.copy">في العيادة، وفي المستشفى، وفي السترة: القاسم المشترك ليس اللغة ولا الإطار. القاسم المشترك هو أن هناك لحظة — استشارة، أو قراءة جهاز، أو تنبيه — لا يحتمل فيها النظام أن يتأخر.</p>
+          <p class="reveal" data-i18n="ch04.copy2">هذا هو الخيط الذي يمر في كل ما هنا، وهو سبب أن أغلب أدواتي اختيرت لسبب واحد: أن تصل المعلومة في وقتها.</p>
+          <ul class="tokens reveal">
+            <li class="mono">HL7</li><li class="mono">DICOM</li><li class="mono">WebSockets</li><li class="mono">ICU</li>
+          </ul>
+        </div>
+        <div class="object-wrap" aria-hidden="true">
+          <div class="prism" id="prism">
+            <span class="face f1"></span><span class="face f2"></span>
+            <span class="face f3"></span><span class="face f4"></span>
+            <span class="core"></span>
+          </div>
+          <span class="object-halo"></span>
+        </div>
+      </div>
+    </div>
+    <a class="next" href="#ch-05"><span data-i18n="next.lbl">التالي</span><b data-i18n="idx.3">سترة</b><i>↓</i></a>
+  </section>
+
+  <!-- ======================= 05 · SOTRAH ======================= -->
+  <section class="ch" id="ch-05" data-num="05" data-name="سترة">
+    <div class="ch-num" aria-hidden="true">05</div>
+    <div class="ch-inner">
+      <header class="ch-head">
+        <p class="kicker reveal"><span class="k-num">٠٥</span><span class="k-dash"></span><span data-i18n="ch05.kicker">سترة — مشروع فريق، ٢٠٢٦</span></p>
+        <h2 class="ch-title reveal" data-i18n="ch05.title">البيانات لا تنفع <em>بعد</em> الحادث.</h2>
+        <p class="ch-meta mono reveal" data-i18n="ch05.meta">مشروع فريق · ٢٠٢٦ · Django · رادار ٦٠ جيجاهرتز</p>
+      </header>
+      <div class="ch-body">
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch05.problem">برمجيات موارد بشرية وسلامة مهنية للطاقم الطبي، مع سترة ذكية تراقب محيط مرتديها برادار ٦٠ جيجاهرتز.</p></div>
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch05.built">بُني مع فريق. عملت على الخادم ونموذج البيانات الذي يربط وردية العامل وسجل سلامته والسترة.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch05.hard">بيانات السلامة لا تنفع إن وصلت بعد الحادث. النموذج يجب أن يُبنى حول التنبيه لا حول التقرير.</p></div>
+      </div>
+    </div>
+    <svg class="artifact art-sotrah" viewBox="0 0 520 520" aria-hidden="true">
+      <circle cx="260" cy="260" r="240"/><circle cx="260" cy="260" r="168"/><circle cx="260" cy="260" r="96"/>
+      <path class="sweep" d="M260 260 L260 20 A240 240 0 0 1 470 150 Z"/>
+      <circle class="blip" cx="352" cy="150" r="9"/>
+    </svg>
+    <a class="next" href="#ch-06"><span data-i18n="next.lbl">التالي</span><b data-i18n="idx.4">سكنك</b><i>↓</i></a>
+  </section>
+
+  <!-- ======================= 06 · SAKANK ======================= -->
+  <section class="ch alt" id="ch-06" data-num="06" data-name="سكنك">
+    <div class="ch-num" aria-hidden="true">06</div>
+    <div class="ch-inner">
+      <header class="ch-head">
+        <p class="kicker reveal"><span class="k-num">٠٦</span><span class="k-dash"></span><span data-i18n="ch06.kicker">سكنك — منصة حجز شقق</span></p>
+        <h2 class="ch-title reveal" data-i18n="ch06.title">الحجز والمال يجب أن <em>يتفقا</em>.</h2>
+        <p class="ch-meta mono reveal" data-i18n="ch06.meta">Full-Stack · Django 5 · Stripe · PWA · إشعارات</p>
+      </header>
+      <div class="ch-body">
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch06.problem">منصة حجز شقق: العروض والتوافر والحجوزات والمدفوعات، مبنية على Django 5.</p></div>
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch06.built">مدفوعات Stripe، ومسارات إشعارات، وواجهة PWA تُثبّت التطبيق نفسه على الهاتف. من المشاريع التي يكون أصعب ما فيها كل ما يحدث بعد أن يضغط المستخدم زر الدفع.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch06.hard">الحجز والمال يجب أن يتفقا. دفعة تنجح على وحدة حُجزت قبلها بلحظة هي العطل الذي يهدم الثقة.</p></div>
+      </div>
+    </div>
+    <svg class="artifact art-sakank" viewBox="0 0 460 460" aria-hidden="true">
+      <rect x="20" y="20" width="120" height="120" rx="14"/><rect x="170" y="20" width="120" height="120" rx="14" class="on"/>
+      <rect x="320" y="20" width="120" height="120" rx="14"/><rect x="20" y="170" width="120" height="120" rx="14" class="on"/>
+      <rect x="170" y="170" width="120" height="120" rx="14"/><rect x="320" y="170" width="120" height="120" rx="14"/>
+      <rect x="20" y="320" width="120" height="120" rx="14"/><rect x="170" y="320" width="120" height="120" rx="14"/>
+      <rect x="320" y="320" width="120" height="120" rx="14" class="on"/>
+    </svg>
+    <a class="next" href="#ch-07"><span data-i18n="next.lbl">التالي</span><b data-i18n="idx.5">اللابورت</b><i>↓</i></a>
+  </section>
+
+  <!-- ======================= 07 · LABORT ======================= -->
+  <section class="ch" id="ch-07" data-num="07" data-name="اللابورت">
+    <div class="ch-num" aria-hidden="true">07</div>
+    <div class="ch-inner">
+      <header class="ch-head">
+        <p class="kicker reveal"><span class="k-num">٠٧</span><span class="k-dash"></span><span data-i18n="ch07.kicker">اللابورت — مشروع جامعي، ٢٠٢٦</span></p>
+        <h2 class="ch-title reveal" data-i18n="ch07.title">الروبوت ينتظر <em>الإجابة</em>.</h2>
+        <p class="ch-meta mono reveal" data-i18n="ch07.meta">مشروع جامعي · ESP · خادم Python · Flutter</p>
+      </header>
+      <div class="ch-body">
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch07.problem">روبوت صغير بُني لمقرري Flutter وإنترنت الأشياء: عتاد ESP يسمع ويتكلم، وخادم Python يفكر، وتطبيق Flutter يقوده.</p></div>
+        <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch07.built">ثلاث قطع، وثلاث لغات، ومحادثة واحدة: من الجهاز إلى الخادم إلى التطبيق. المشروع الذي يضطر فيه البرنامج إلى النجاة من لقاء العتاد.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch07.hard">زمن الاستجابة ليس تجريدًا حين ينتظر روبوت الإجابة.</p></div>
+      </div>
+    </div>
+    <svg class="artifact art-labort" viewBox="0 0 520 320" aria-hidden="true">
+      <rect x="330" y="60" width="150" height="200" rx="24" class="board"/>
+      <g class="bars">
+        <rect x="20" y="130" width="10" height="60" rx="5"/><rect x="52" y="100" width="10" height="120" rx="5"/>
+        <rect x="84" y="60" width="10" height="200" rx="5"/><rect x="116" y="110" width="10" height="100" rx="5"/>
+        <rect x="148" y="40" width="10" height="240" rx="5"/><rect x="180" y="120" width="10" height="80" rx="5"/>
+        <rect x="212" y="90" width="10" height="140" rx="5"/><rect x="244" y="140" width="10" height="40" rx="5"/>
+      </g>
+    </svg>
+    <a class="next" href="#ch-08"><span data-i18n="next.lbl">التالي</span><b data-i18n="nav.contact">تواصل</b><i>↓</i></a>
+  </section>
+
+  <!-- ======================= 08 · CONTACT ======================= -->
+  <section class="ch contact" id="ch-08" data-num="08" data-name="تواصل">
+    <div class="ch-num" aria-hidden="true">08</div>
+    <div class="ch-inner">
+      <header class="ch-head">
+        <p class="kicker reveal"><span class="k-num">٠٨</span><span class="k-dash"></span><span data-i18n="ch08.kicker">تواصل</span></p>
+        <h2 class="ch-title big reveal" data-i18n="ch08.title">لنبنِ شيئًا <em>لا يُسمح له أن يفشل</em>.</h2>
+        <p class="lead reveal" data-i18n="ch08.copy">متاح لوظيفة بدوام كامل في الخادم أو Full-Stack، في مصر أو عن بُعد. البريد أسرع وسيلة للوصول إليّ.</p>
+        <div class="contact-links reveal">
+          <a class="mail" href="mailto:fadya5323@gmail.com">fadya5323@gmail.com</a>
+          <a class="gh" href="https://github.com/devfady1" target="_blank" rel="noopener">github.com/devfady1 <i>↗</i></a>
+        </div>
+      </header>
+      <form class="ch-body contact-form reveal" id="contactForm" novalidate>
+        <div class="field"><label class="mono" for="f-name" data-i18n="form.name">الاسم</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label class="mono" for="f-email" data-i18n="form.email">البريد الإلكتروني</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label class="mono" for="f-msg" data-i18n="form.msg">ما الذي نبنيه؟</label><textarea id="f-msg" name="message" rows="2" required></textarea></div>
+        <button class="btn" type="submit" data-i18n="form.send">إرسال</button>
+        <p class="form-hint mono" data-i18n="form.hint">سيفتح تطبيق البريد ورسالتك جاهزة للإرسال.</p>
+      </form>
+    </div>
+    <div class="foot">
+      <span class="mono" data-i18n="footer.left">فادي أشرف — أسيوط، مصر</span>
+      <span class="mono" data-i18n="footer.right">HTML وCSS وسكربت واحد. بلا أدوات بناء.</span>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
