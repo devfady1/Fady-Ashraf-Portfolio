@@ -710,3 +710,76 @@ html[lang="en"] .ch-title{font-size:clamp(34px,5.6vw,94px); line-height:1.02; le
   .ch-title{font-size:clamp(32px,8.6vw,54px)}
   html[lang="en"] .ch-title{font-size:clamp(30px,8.8vw,52px)}
 }
+
+/* ==========================================================================
+   SCENE CHANGES
+   ========================================================================== */
+.ch{--p:1; --x:0}
+.ch .ch-inner{
+  opacity:calc((.18 + .82 * var(--p)) * (1 - .55 * var(--x)));
+  transform:translate3d(0, calc((1 - var(--p)) * 78px - var(--x) * 56px), 0) scale(calc(.972 + .028 * var(--p)));
+  transform-origin:50% 100%;
+  will-change:transform,opacity;
+}
+.ch .ch-num{
+  transform:translate3d(0, calc((1 - var(--p)) * 150px - var(--x) * 90px), 0);
+  opacity:calc(.25 + .75 * var(--p));
+  will-change:transform,opacity;
+}
+.ch .ch-head::before{opacity:calc(.2 + .8 * var(--p))}
+.scene-wipe{
+  position:absolute; z-index:6; pointer-events:none;
+  inset-inline:0; top:0; height:1px;
+  background:linear-gradient(to left, transparent, rgba(139,107,255,.95) 22%, #fff 50%, rgba(139,107,255,.95) 78%, transparent);
+  box-shadow:0 0 26px 1px rgba(139,107,255,.55);
+  transform:translate3d(0, calc(var(--p) * 100vh), 0) scaleX(calc(.35 + .65 * var(--p)));
+  opacity:calc((1 - var(--p)) * .95);
+  will-change:transform,opacity;
+}
+html[dir="ltr"] .scene-wipe{background:linear-gradient(to right, transparent, rgba(139,107,255,.95) 22%, #fff 50%, rgba(139,107,255,.95) 78%, transparent)}
+.hero .scene-wipe{display:none}
+.hero{--p:1;--x:0}
+
+/* more work */
+.ch.alt.more .ch-inner{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.ch.alt.more .ch-head{grid-column:1; grid-row:1 / 3}
+.ch.alt.more .ch-body{grid-column:2; grid-row:1 / 3; max-width:none}
+.works{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(18px,3vw,44px); align-content:center;
+}
+.works li{
+  display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:2px 10px;
+  padding:clamp(11px,1.4vw,18px) 0;
+  border-top:1px solid var(--line-2);
+  transition:border-color .3s;
+}
+.works li:hover{border-top-color:var(--accent)}
+.works b{
+  font-family:var(--en-d); font-weight:600;
+  font-size:clamp(14px,1.25vw,19px); letter-spacing:-.012em; color:var(--ink);
+}
+html[lang="ar"] .works b{font-family:var(--en-d);direction:ltr;unicode-bidi:isolate;text-align:start}
+.w-tag{color:var(--accent); font-size:9px; justify-self:end; opacity:.9}
+.works p{grid-column:1 / -1; margin:2px 0 0; color:var(--muted); font-size:13px; line-height:1.65}
+@media (max-width:900px){
+  .ch.alt.more .ch-inner{grid-template-columns:1fr}
+  .ch.alt.more .ch-head{grid-column:1;grid-row:auto}
+  .ch.alt.more .ch-body{grid-column:1;grid-row:auto}
+  .works{grid-template-columns:1fr;margin-top:18px}
+  .scene-wipe{height:1px}
+}
+
+/* a cut, not a fade: the incoming chapter is revealed by a hard edge rising
+   from the fold, with the copy riding up behind it */
+.ch .ch-inner{
+  opacity:calc(.5 + .5 * var(--p));
+  -webkit-clip-path:inset(calc((1 - var(--p)) * 72%) 0 0 0);
+  clip-path:inset(calc((1 - var(--p)) * 72%) 0 0 0);
+}
+.ch .ch-inner,.ch .ch-num{transition:none}
+.scene-wipe{height:2px}
+.ch .ch-inner{
+  -webkit-clip-path:inset(calc((1 - var(--p)) * 58%) 0 0 0);
+  clip-path:inset(calc((1 - var(--p)) * 58%) 0 0 0);
+}

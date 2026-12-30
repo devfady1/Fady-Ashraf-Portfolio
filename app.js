@@ -89,9 +89,19 @@
     'ch07.built': 'Three pieces, three languages, one conversation: device to server to app. It is the project where the software has to survive contact with hardware.',
     'ch07.hard': 'Latency stops being an abstraction when a robot is waiting for the answer.',
 
-    'ch08.kicker': 'Contact',
-    'ch08.title': 'Let\u2019s build something that is <em>not allowed to fail</em>.',
-    'ch08.copy': 'I am open to full-time roles in backend or full-stack, in Egypt or remote. Email is the fastest way to reach me.',
+    'ch08.kicker': 'More work',
+    'ch08.title': 'Smaller projects, <em>same</em> craft.',
+    'ch08.lead': 'Six side and coursework projects between 2024 and 2026. Each one started because something was missing.',
+    'w1': 'A store system: products, stock and orders.',
+    'w2': 'A platform that connects a customer to a tradesman.',
+    'w3': 'A summarising tool for long text.',
+    'w4': 'A church competitions platform.',
+    'w5': 'A trading statistics dashboard.',
+    'w6': 'Prayer times.',
+
+    'ch09.kicker': 'Contact',
+    'ch09.title': 'Let\u2019s build something that is <em>not allowed to fail</em>.',
+    'ch09.copy': 'I am open to full-time roles in backend or full-stack, in Egypt or remote. Email is the fastest way to reach me.',
 
     'form.name': 'Name',
     'form.email': 'Email',
@@ -253,4 +263,44 @@
         '&body=' + encodeURIComponent(body);
     });
   }
+})();
+
+
+/* ==========================================================================
+   SCENE CHANGES — every chapter is a cut, not a fade. The section reports how
+   far it is through its own entrance (--p) and exit (--x), and CSS does the
+   rest: the copy rises out of the floor, the ghost numeral lags behind it, and
+   a lit rule sweeps the full height of the frame as the chapter takes over.
+   ========================================================================== */
+(function () {
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('section[data-num]'));
+  if (!scenes.length) return;
+
+  scenes.forEach(function (el) {
+    if (!el.querySelector('.scene-wipe')) {
+      var w = document.createElement('i');
+      w.className = 'scene-wipe';
+      w.setAttribute('aria-hidden', 'true');
+      el.appendChild(w);
+    }
+  });
+
+  var queued = false;
+  function frame() {
+    queued = false;
+    var vh = window.innerHeight || 800;
+    for (var i = 0; i < scenes.length; i++) {
+      var r = scenes[i].getBoundingClientRect();
+      var p = (vh - r.top) / (vh * 0.9);
+      var x = (-r.top) / (vh * 0.9);
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      x = x < 0 ? 0 : x > 1 ? 1 : x;
+      scenes[i].style.setProperty('--p', p.toFixed(4));
+      scenes[i].style.setProperty('--x', x.toFixed(4));
+    }
+  }
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
 })();
