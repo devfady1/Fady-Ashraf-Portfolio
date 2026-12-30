@@ -712,35 +712,69 @@ html[lang="en"] .ch-title{font-size:clamp(34px,5.6vw,94px); line-height:1.02; le
 }
 
 /* ==========================================================================
-   SCENE CHANGES
+   FLOW
+   There are no cuts between chapters. Every section reports how far its centre
+   sits from the centre of the screen (--d, in viewport heights) and everything
+   inside is placed from that one number: the copy drifts, the ghost numeral
+   travels like a carriage on a rail, the artifact counter-drifts. A boundary
+   is just another scroll position, so nothing ever stops and nothing snaps.
    ========================================================================== */
-.ch{--p:1; --x:0}
-.ch .ch-inner{
-  opacity:calc((.18 + .82 * var(--p)) * (1 - .55 * var(--x)));
-  transform:translate3d(0, calc((1 - var(--p)) * 78px - var(--x) * 56px), 0) scale(calc(.972 + .028 * var(--p)));
-  transform-origin:50% 100%;
-  will-change:transform,opacity;
-}
+.ch{background:none; --d:0; --k:0; min-height:0; padding-block:clamp(56px,8vh,96px); overflow:visible}
+.ch-pin{overflow:hidden}
+.ch::after{opacity:.22}
+.ch:not(.ch-pin) .ch-inner{transform:translate3d(0,calc(var(--d) * 44px),0); will-change:transform}
+.ch:not(.ch-pin) .ch-head{transform:translate3d(0,calc(var(--d) * 20px),0)}
+.ch:not(.ch-pin) .ch-body{transform:translate3d(0,calc(var(--d) * 58px),0)}
 .ch .ch-num{
-  transform:translate3d(0, calc((1 - var(--p)) * 150px - var(--x) * 90px), 0);
-  opacity:calc(.25 + .75 * var(--p));
-  will-change:transform,opacity;
+  transform:translate3d(0,calc(var(--d) * 260px),0);
+  opacity:calc(.92 - var(--k) * .18);
+  will-change:transform;
 }
-.ch .ch-head::before{opacity:calc(.2 + .8 * var(--p))}
-.scene-wipe{
-  position:absolute; z-index:6; pointer-events:none;
-  inset-inline:0; top:0; height:1px;
-  background:linear-gradient(to left, transparent, rgba(139,107,255,.95) 22%, #fff 50%, rgba(139,107,255,.95) 78%, transparent);
-  box-shadow:0 0 26px 1px rgba(139,107,255,.55);
-  transform:translate3d(0, calc(var(--p) * 100vh), 0) scaleX(calc(.35 + .65 * var(--p)));
-  opacity:calc((1 - var(--p)) * .95);
-  will-change:transform,opacity;
-}
-html[dir="ltr"] .scene-wipe{background:linear-gradient(to right, transparent, rgba(139,107,255,.95) 22%, #fff 50%, rgba(139,107,255,.95) 78%, transparent)}
-.hero .scene-wipe{display:none}
-.hero{--p:1;--x:0}
+.ch .artifact{transform:translate3d(0,calc(var(--d) * -130px),0); will-change:transform}
+.hero .hero-copy{transform:translate3d(0,calc(var(--d,0) * 26px),0)}
+.hero .hero-photo{transform:none}
 
-/* more work */
+/* the ambient field: one surface for the whole document, drifting with scroll,
+   so the background never resets at a chapter edge */
+.ambient{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(64% 46% at var(--ax,58%) var(--ay,12%), rgba(139,107,255,.13), transparent 64%),
+    radial-gradient(52% 44% at var(--bx,18%) var(--by,82%), rgba(77,124,255,.09), transparent 62%),
+    radial-gradient(80% 60% at 50% 120%, rgba(139,107,255,.06), transparent 70%);
+  transition:background-position .1s linear;
+}
+main{position:relative; z-index:1}
+
+/* the ghost numeral is a flat tint, not a gradient fill: a transformed
+   background-clip:text box repaints as a rectangle while it moves */
+.ch .ch-num{
+  background:none;
+  -webkit-background-clip:border-box; background-clip:border-box;
+  color:transparent; -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px rgba(241,242,248,.11);
+}
+
+/* chapter links */
+.ch-links{display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:clamp(16px,2vw,26px)}
+.ch-links a{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink); padding-bottom:4px;
+  border-bottom:1px solid rgba(139,107,255,.42);
+  transition:color .3s, border-color .3s;
+}
+html[lang="ar"] .ch-links a{font-family:var(--ar-t); letter-spacing:0; text-transform:none; font-size:13px}
+.ch-links a i{font-style:normal; color:var(--accent); transition:transform .3s var(--ease)}
+.ch-links a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+.ch-links a:hover i{transform:translate(2px,-3px)}
+.ch-note{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--dim);
+}
+html[lang="ar"] .ch-note{font-family:var(--ar-t); letter-spacing:0; text-transform:none; font-size:12px}
+
+/* more work: the whole row is the link */
 .ch.alt.more .ch-inner{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
 .ch.alt.more .ch-head{grid-column:1; grid-row:1 / 3}
 .ch.alt.more .ch-body{grid-column:2; grid-row:1 / 3; max-width:none}
@@ -748,38 +782,61 @@ html[dir="ltr"] .scene-wipe{background:linear-gradient(to right, transparent, rg
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
   column-gap:clamp(18px,3vw,44px); align-content:center;
 }
-.works li{
-  display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:2px 10px;
-  padding:clamp(11px,1.4vw,18px) 0;
-  border-top:1px solid var(--line-2);
-  transition:border-color .3s;
-}
+.works li{padding:0; border-top:1px solid var(--line-2); transition:border-color .3s}
 .works li:hover{border-top-color:var(--accent)}
+.w-link{
+  display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:2px 10px;
+  padding:clamp(11px,1.4vw,18px) 0; color:inherit;
+}
 .works b{
   font-family:var(--en-d); font-weight:600;
   font-size:clamp(14px,1.25vw,19px); letter-spacing:-.012em; color:var(--ink);
+  border-bottom:1px solid transparent; transition:color .3s, border-color .3s;
 }
 html[lang="ar"] .works b{font-family:var(--en-d);direction:ltr;unicode-bidi:isolate;text-align:start}
+.w-link:hover b{color:var(--accent); border-bottom-color:var(--accent)}
 .w-tag{color:var(--accent); font-size:9px; justify-self:end; opacity:.9}
+.w-tag i{font-style:normal; opacity:.5; transition:opacity .3s, transform .3s}
+.w-link:hover .w-tag i{opacity:1}
 .works p{grid-column:1 / -1; margin:2px 0 0; color:var(--muted); font-size:13px; line-height:1.65}
 @media (max-width:900px){
   .ch.alt.more .ch-inner{grid-template-columns:1fr}
   .ch.alt.more .ch-head{grid-column:1;grid-row:auto}
   .ch.alt.more .ch-body{grid-column:1;grid-row:auto}
   .works{grid-template-columns:1fr;margin-top:18px}
-  .scene-wipe{height:1px}
 }
 
-/* a cut, not a fade: the incoming chapter is revealed by a hard edge rising
-   from the fold, with the copy riding up behind it */
-.ch .ch-inner{
-  opacity:calc(.5 + .5 * var(--p));
-  -webkit-clip-path:inset(calc((1 - var(--p)) * 72%) 0 0 0);
-  clip-path:inset(calc((1 - var(--p)) * 72%) 0 0 0);
+/* footer */
+.foot{align-items:center}
+.foot-links{display:flex; gap:clamp(12px,2vw,26px); flex-wrap:wrap}
+.foot-links a{color:var(--muted); transition:color .3s}
+.foot-links a:hover{color:var(--accent)}
+.foot-links i{font-style:normal; color:var(--accent)}
+
+/* rail: the numeral swaps with a slide instead of blinking */
+.rail-num{transition:opacity .18s ease, transform .18s var(--ease)}
+.rail-num.swap{opacity:0; transform:translateY(-7px)}
+
+/* ---------------- opening: the new portrait, printed in violet ---------------- */
+.hero-photo{background:#efeaff; box-shadow:-60px 0 120px -70px rgba(139,107,255,.55)}
+.hero-photo img{filter:contrast(1.03) saturate(1.02)}
+.hero-photo::after{
+  background:linear-gradient(to bottom, rgba(6,7,13,.97) 0, rgba(6,7,13,.72) 5%, rgba(6,7,13,0) 13%, rgba(6,7,13,0) 78%, rgba(6,7,13,.9) 94%, rgba(6,7,13,.98));
 }
-.ch .ch-inner,.ch .ch-num{transition:none}
-.scene-wipe{height:2px}
-.ch .ch-inner{
-  -webkit-clip-path:inset(calc((1 - var(--p)) * 58%) 0 0 0);
-  clip-path:inset(calc((1 - var(--p)) * 58%) 0 0 0);
+html[dir="ltr"] .hero-photo::after{
+  background:linear-gradient(to bottom, rgba(6,7,13,.97) 0, rgba(6,7,13,.72) 5%, rgba(6,7,13,0) 13%, rgba(6,7,13,0) 78%, rgba(6,7,13,.9) 94%, rgba(6,7,13,.98));
+}
+.hero-photo::before{
+  height:26%;
+  background:linear-gradient(to top, rgba(6,7,13,.95), rgba(6,7,13,.35) 42%, transparent);
+}
+.hero-photo figcaption{color:rgba(228,222,255,.72)}
+.topbar::before{content:"";position:absolute;inset:-1px 0 auto;height:86px;background:linear-gradient(to bottom, rgba(6,7,13,.88), rgba(6,7,13,.38) 48%, transparent);pointer-events:none;z-index:-1}
+@media (max-width:900px){
+  .hero-photo{box-shadow:none}
+  .hero-photo::after{background:linear-gradient(to bottom, rgba(6,7,13,.92), rgba(6,7,13,0) 22%, rgba(6,7,13,0) 70%, rgba(6,7,13,.94))}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ch .ch-inner,.ch .ch-head,.ch .ch-body,.ch .ch-num,.ch .artifact,.hero .hero-copy,.hero .hero-photo{transform:none}
 }

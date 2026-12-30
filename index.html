@@ -15,6 +15,7 @@
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"></div>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -61,7 +62,7 @@
       <figure class="hero-photo reveal">
         <span class="photo-ghost" aria-hidden="true"></span>
         <span class="photo-frame">
-          <img src="assets/portrait-duo.jpg" alt="فادي أشرف" width="760" height="1000">
+          <img src="assets/portrait-hero.jpg" alt="فادي أشرف" width="1000" height="1500">
         </span>
         <figcaption class="mono"><span data-i18n="hero.cap">أسيوط، مصر — ٢٠٢٦</span></figcaption>
       </figure>
@@ -114,7 +115,8 @@
       <div class="ch-body">
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch02.problem">منصة عيادات لعميل في السعودية: الأطباء والمرضى والاستشارات عن بُعد والمدفوعات وتوصيل الدواء في مكان واحد.</p></div>
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch02.built">بنيت نظام إدارة الأطباء وطبقة الاستشارة الحية عبر WebSockets، وربطت بوابة دفع بالبطاقة ونقاط قطاف من STC كوسيلة دفع، ووصلت مسار الوصفة الطبية بشريك صيدليات لتُراجع الوصفة وتُوصّل إلى المريض. وعملت مع عيادات أرضية لإدخال الزيارات المنزلية في النظام نفسه.</p></div>
-        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch02.hard">نظاما مال وموعد واحد: خصم من البطاقة واستبدال نقاط يجب أن يعودا إلى الاستشارة نفسها.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch02.hard">نظاما مال وموعد واحد: خصم من البطاقة واستبدال نقاط يجب أن يعودا إلى الاستشارة نفسها.</p></div><p class="ch-links reveal"><span class="ch-note" data-i18n="link.client">مشروع عميل — الكود مش عام</span></p>
+      
       </div>
     </div>
     <svg class="artifact art-balsam" viewBox="0 0 600 420" aria-hidden="true">
@@ -139,7 +141,8 @@
       <div class="ch-body">
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch03.problem">نظام إدارة مستشفى عام في ليبيا: الجدولة والسجلات الطبية والأشعة والعناية المركزة.</p></div>
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch03.built">عملي هو طبقة التكامل: واجهات HL7 بين أنظمة لم تُصمم لتتحدث مع بعضها، وDICOM لدراسات الأشعة، وأجهزة بصمة لهوية الطاقم والمرضى، وأجهزة عناية مركزة ترسل قراءاتها لحظيًا.</p></div>
-        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch03.hard">عتاد المستشفيات قديم ومغلق ولا يعنيه تجريدك البرمجي. إيصال أرقام جهاز إلى شاشة ممرضة، باستمرار ودقة، هو العمل كله.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch03.hard">عتاد المستشفيات قديم ومغلق ولا يعنيه تجريدك البرمجي. إيصال أرقام جهاز إلى شاشة ممرضة، باستمرار ودقة، هو العمل كله.</p></div><p class="ch-links reveal"><span class="ch-note" data-i18n="link.client">مشروع عميل — الكود مش عام</span></p>
+      
       </div>
     </div>
     <svg class="artifact art-salama" viewBox="0 0 900 240" aria-hidden="true">
@@ -189,7 +192,8 @@
       <div class="ch-body">
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch05.problem">برمجيات موارد بشرية وسلامة مهنية للطاقم الطبي، مع سترة ذكية تراقب محيط مرتديها برادار ٦٠ جيجاهرتز.</p></div>
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch05.built">بُني مع فريق. عملت على الخادم ونموذج البيانات الذي يربط وردية العامل وسجل سلامته والسترة.</p></div>
-        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch05.hard">بيانات السلامة لا تنفع إن وصلت بعد الحادث. النموذج يجب أن يُبنى حول التنبيه لا حول التقرير.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch05.hard">بيانات السلامة لا تنفع إن وصلت بعد الحادث. النموذج يجب أن يُبنى حول التنبيه لا حول التقرير.</p></div><p class="ch-links reveal"><a href="https://github.com/devfady1/SOTRAH" target="_blank" rel="noopener"><span data-i18n="link.repo">الكود على GitHub</span><i>↗</i></a></p>
+      
       </div>
     </div>
     <svg class="artifact art-sotrah" viewBox="0 0 520 520" aria-hidden="true">
@@ -212,7 +216,8 @@
       <div class="ch-body">
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch06.problem">منصة حجز شقق: العروض والتوافر والحجوزات والمدفوعات، مبنية على Django 5.</p></div>
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch06.built">مدفوعات Stripe، ومسارات إشعارات، وواجهة PWA تُثبّت التطبيق نفسه على الهاتف. من المشاريع التي يكون أصعب ما فيها كل ما يحدث بعد أن يضغط المستخدم زر الدفع.</p></div>
-        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch06.hard">الحجز والمال يجب أن يتفقا. دفعة تنجح على وحدة حُجزت قبلها بلحظة هي العطل الذي يهدم الثقة.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch06.hard">الحجز والمال يجب أن يتفقا. دفعة تنجح على وحدة حُجزت قبلها بلحظة هي العطل الذي يهدم الثقة.</p></div><p class="ch-links reveal"><span class="ch-note" data-i18n="link.clientShort">مشروع عميل</span></p>
+      
       </div>
     </div>
     <svg class="artifact art-sakank" viewBox="0 0 460 460" aria-hidden="true">
@@ -237,7 +242,8 @@
       <div class="ch-body">
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.problem">المشكلة</h3><p data-i18n="ch07.problem">روبوت صغير بُني لمقرري Flutter وإنترنت الأشياء: عتاد ESP يسمع ويتكلم، وخادم Python يفكر، وتطبيق Flutter يقوده.</p></div>
         <div class="beat reveal"><h3 class="mono" data-i18n="lbl.built">ما بنيته</h3><p data-i18n="ch07.built">ثلاث قطع، وثلاث لغات، ومحادثة واحدة: من الجهاز إلى الخادم إلى التطبيق. المشروع الذي يضطر فيه البرنامج إلى النجاة من لقاء العتاد.</p></div>
-        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch07.hard">زمن الاستجابة ليس تجريدًا حين ينتظر روبوت الإجابة.</p></div>
+        <div class="beat hard reveal"><h3 class="mono" data-i18n="lbl.hard">الصعب</h3><p data-i18n="ch07.hard">زمن الاستجابة ليس تجريدًا حين ينتظر روبوت الإجابة.</p></div><p class="ch-links reveal"><a href="https://github.com/devfady1/allabort" target="_blank" rel="noopener"><span data-i18n="link.repo">الكود على GitHub</span><i>↗</i></a></p>
+      
       </div>
     </div>
     <svg class="artifact art-labort" viewBox="0 0 520 320" aria-hidden="true">
@@ -262,12 +268,12 @@
         <p class="lead reveal" data-i18n="ch08.lead">ستة مشاريع جانبية ودراسية بين ٢٠٢٤ و٢٠٢٦. كل واحد منها اتعمل لأن فيه حاجة كانت ناقصة.</p>
       </header>
       <ol class="ch-body works">
-        <li class="reveal"><b>Store Hub</b><span class="w-tag mono">Python</span><p data-i18n="w1">نظام متجر: منتجات ومخزون وطلبات.</p></li>
-        <li class="reveal"><b>3ayez Sanay3y</b><span class="w-tag mono">HTML</span><p data-i18n="w2">منصة توصّل العميل بالصنايعي.</p></li>
-        <li class="reveal"><b>TAL5ES</b><span class="w-tag mono">HTML</span><p data-i18n="w3">أداة تلخيص للنصوص الطويلة.</p></li>
-        <li class="reveal"><b>Mosabkat Knesty</b><span class="w-tag mono">HTML</span><p data-i18n="w4">منصة مسابقات الكنيسة.</p></li>
-        <li class="reveal"><b>Trading Statistics</b><span class="w-tag mono">HTML</span><p data-i18n="w5">لوحة إحصاءات للتداول.</p></li>
-        <li class="reveal"><b>Prayer Schedule</b><span class="w-tag mono">HTML</span><p data-i18n="w6">مواقيت الصلاة.</p></li>
+        <li class="reveal"><a class="w-link" href="https://devfady1.github.io/Store_Hub/" target="_blank" rel="noopener"><b>Store Hub</b><span class="w-tag mono">Python <i>↗</i></span><p data-i18n="w1">نظام متجر: منتجات ومخزون وطلبات.</p></a></li>
+        <li class="reveal"><a class="w-link" href="https://devfady1.github.io/3ayez_sanay3y/" target="_blank" rel="noopener"><b>3ayez Sanay3y</b><span class="w-tag mono">HTML <i>↗</i></span><p data-i18n="w2">منصة توصّل العميل بالصنايعي.</p></a></li>
+        <li class="reveal"><a class="w-link" href="https://devfady1.github.io/TAL5ES_OS_BY_FADY_ASHRAF/" target="_blank" rel="noopener"><b>TAL5ES</b><span class="w-tag mono">HTML <i>↗</i></span><p data-i18n="w3">أداة تلخيص للنصوص الطويلة.</p></a></li>
+        <li class="reveal"><a class="w-link" href="https://devfady1.github.io/MOSABKAT_KNESTY/" target="_blank" rel="noopener"><b>Mosabkat Knesty</b><span class="w-tag mono">HTML <i>↗</i></span><p data-i18n="w4">منصة مسابقات الكنيسة.</p></a></li>
+        <li class="reveal"><a class="w-link" href="https://devfady1.github.io/Trading-statistics-dashboard/" target="_blank" rel="noopener"><b>Trading Statistics</b><span class="w-tag mono">HTML <i>↗</i></span><p data-i18n="w5">لوحة إحصاءات للتداول.</p></a></li>
+        <li class="reveal"><a class="w-link" href="https://devfady1.github.io/prayer_schedule/" target="_blank" rel="noopener"><b>Prayer Schedule</b><span class="w-tag mono">HTML <i>↗</i></span><p data-i18n="w6">مواقيت الصلاة.</p></a></li>
       </ol>
     </div>
     <a class="next" href="#ch-09"><span data-i18n="next.lbl">التالي</span><b data-i18n="nav.contact">تواصل</b><i>↓</i></a>
@@ -296,7 +302,11 @@
     </div>
     <div class="foot">
       <span class="mono" data-i18n="footer.left">فادي أشرف — أسيوط، مصر</span>
-      <span class="mono" data-i18n="footer.right">HTML وCSS وسكربت واحد. بلا أدوات بناء.</span>
+      <nav class="foot-links mono">
+        <a href="mailto:fadya5323@gmail.com">fadya5323@gmail.com</a>
+        <a href="https://github.com/devfady1" target="_blank" rel="noopener">GitHub <i>↗</i></a>
+        <a href="https://devfady1.github.io/Fady-Ashraf-Portfolio/" target="_blank" rel="noopener"><span data-i18n="foot.site">الموقع</span> <i>↗</i></a>
+      </nav>
     </div>
   </section>
 </main>

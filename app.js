@@ -12,6 +12,10 @@
     'nav.work': 'Work',
     'nav.contact': 'Contact',
     'nav.more': 'More work',
+    'link.repo': 'Code on GitHub',
+    'link.client': 'Client work — code is private',
+    'link.clientShort': 'Client work',
+    'foot.site': 'Portfolio',
 
     'hero.kicker': 'Full-stack developer · Assiut, Egypt',
     'hero.first': 'Fady',
@@ -216,7 +220,16 @@
         var top = el.offsetTop;
         if (mid >= top && mid < top + el.offsetHeight) { current = el; break; }
       }
-      if (current && railNum) railNum.textContent = current.getAttribute('data-num');
+      if (current && railNum) {
+        var next = current.getAttribute('data-num');
+        if (railNum.textContent !== next) {
+          railNum.classList.add('swap');
+          window.setTimeout(function () {
+            railNum.textContent = next;
+            railNum.classList.remove('swap');
+          }, 170);
+        }
+      }
 
       // the glass object turns with the pinned chapter
       if (prism && pin) {
@@ -269,37 +282,41 @@
 
 
 /* ==========================================================================
-   SCENE CHANGES — every chapter is a cut, not a fade. The section reports how
-   far it is through its own entrance (--p) and exit (--x), and CSS does the
-   rest: the copy rises out of the floor, the ghost numeral lags behind it, and
-   a lit rule sweeps the full height of the frame as the chapter takes over.
+   FLOW — nothing here switches state at a chapter boundary. Each section is
+   placed by the distance between its centre and the centre of the screen
+   (--d), and CSS turns that one number into drift, scale and the travelling
+   ghost numeral. The ambient field drifts from page progress, so the surface
+   is continuous from the first pixel to the last.
    ========================================================================== */
 (function () {
   var scenes = Array.prototype.slice.call(document.querySelectorAll('section[data-num]'));
   if (!scenes.length) return;
-
-  scenes.forEach(function (el) {
-    if (!el.querySelector('.scene-wipe')) {
-      var w = document.createElement('i');
-      w.className = 'scene-wipe';
-      w.setAttribute('aria-hidden', 'true');
-      el.appendChild(w);
-    }
-  });
-
+  var root = document.documentElement;
   var queued = false;
+
   function frame() {
     queued = false;
     var vh = window.innerHeight || 800;
+    var mid = vh * 0.5;
     for (var i = 0; i < scenes.length; i++) {
       var r = scenes[i].getBoundingClientRect();
-      var p = (vh - r.top) / (vh * 0.9);
-      var x = (-r.top) / (vh * 0.9);
-      p = p < 0 ? 0 : p > 1 ? 1 : p;
-      x = x < 0 ? 0 : x > 1 ? 1 : x;
-      scenes[i].style.setProperty('--p', p.toFixed(4));
-      scenes[i].style.setProperty('--x', x.toFixed(4));
+      var d = ((r.top + r.height / 2) - mid) / vh;
+      d = d < -1.6 ? -1.6 : d > 1.6 ? 1.6 : d;
+      var k = Math.min(1, Math.abs(d));
+      scenes[i].style.setProperty('--d', d.toFixed(4));
+      scenes[i].style.setProperty('--k', k.toFixed(4));
     }
+    var h = document.documentElement.scrollHeight - vh;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    // the field drifts on a slow orbit: it never resets, it just moves
+    var ax = 58 + Math.sin(p * Math.PI * 1.6) * 26;
+    var ay = 12 + p * 62;
+    var bx = 20 + Math.cos(p * Math.PI * 1.2) * 18;
+    var by = 84 - p * 40;
+    root.style.setProperty('--ax', ax.toFixed(1) + '%');
+    root.style.setProperty('--ay', ay.toFixed(1) + '%');
+    root.style.setProperty('--bx', bx.toFixed(1) + '%');
+    root.style.setProperty('--by', by.toFixed(1) + '%');
   }
   function onScroll() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
