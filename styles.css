@@ -236,7 +236,7 @@ html[lang="en"] .hero-line em{font-family:var(--en-s);font-style:italic;font-wei
   margin-top:clamp(28px,4vw,54px);
   border-top:1px solid var(--line-2);
 }
-.index li{flex:1 1 0;min-width:120px}
+.index li{flex:1 1 0;min-width:0}
 .index a{
   display:flex;align-items:baseline;gap:10px;
   padding:14px 0 14px 0;border-bottom:1px solid transparent;

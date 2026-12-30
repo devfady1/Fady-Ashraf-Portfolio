@@ -11,6 +11,7 @@
     'nav.about': 'About',
     'nav.work': 'Work',
     'nav.contact': 'Contact',
+    'nav.more': 'More work',
 
     'hero.kicker': 'Full-stack developer · Assiut, Egypt',
     'hero.first': 'Fady',
@@ -28,6 +29,7 @@
     'idx.4': 'SAKANK',
     'idx.5': 'LaBort',
     'idx.thread': 'The thread',
+    'idx.more': 'More work',
 
     'next.lbl': 'Next',
     'lbl.problem': 'The problem',
