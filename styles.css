@@ -840,3 +840,7 @@ html[dir="ltr"] .hero-photo::after{
 @media (prefers-reduced-motion:reduce){
   .ch .ch-inner,.ch .ch-head,.ch .ch-body,.ch .ch-num,.ch .artifact,.hero .hero-copy,.hero .hero-photo{transform:none}
 }
+
+/* contact head breathing room: Arabic descenders clear the lead */
+.contact .ch-title{margin-bottom:clamp(26px,3.2vw,42px); line-height:1.16}
+.contact .lead{margin-top:0}
