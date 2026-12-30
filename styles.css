@@ -45,7 +45,10 @@ body{
   line-height:1.7;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  /* clip, not hidden: overflow-x:hidden makes the body a scroll container,
+     which is the ancestor that quietly disables position:sticky for the
+     pinned thread chapter (and left a full empty screen in its place). */
+  overflow-x:clip;
 }
 
 img{max-width:100%;display:block}
@@ -340,7 +343,7 @@ html[lang="en"] .hero-line em{font-family:var(--en-s);font-style:italic;font-wei
 .next:hover i{transform:translateY(4px)}
 
 /* ------------------------------ pinned thread ------------------------------ */
-.ch-pin{position:relative;height:190vh}
+.ch-pin{position:relative;height:155vh}
 .pin-inner{
   position:sticky;top:0;height:100svh;
   display:flex;align-items:center;overflow:hidden;
@@ -348,6 +351,8 @@ html[lang="en"] .hero-line em{font-family:var(--en-s);font-style:italic;font-wei
 .pin-inner::before{content:"";position:absolute;inset-block-start:0;inset-inline:var(--pad);height:1px;background:var(--line-2)}
 .ch-pin .ch-num{position:absolute}
 .ch-pin .next{position:absolute;inset-block-end:clamp(18px,4vh,40px)}
+.ch-pin .ch-inner{transform:translate3d(0,calc((var(--pin,0) - .5) * -34px),0)}
+.ch-pin .object-wrap{transform:translate3d(0,calc((var(--pin,0) - .5) * 54px),0)}
 .thread-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);grid-template-rows:auto auto;align-content:center}
 .thread-grid .object-wrap{grid-column:2;grid-row:1 / 3;align-self:center}
 .tokens{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -425,7 +430,7 @@ html[dir="rtl"] .contact-links .gh i{transform:scaleX(-1)}
   font-size:10px;color:var(--dim);
   border-top:1px solid var(--line-2);padding-top:14px;
 }
-.contact{padding-bottom:clamp(90px,14vh,150px)}
+.contact{padding-bottom:clamp(46px,6vh,68px)}
 
 /* ------------------------------ reveal ------------------------------ */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -503,7 +508,12 @@ html[dir="rtl"] .contact-links .gh i{transform:scaleX(-1)}
 
   .next{position:static;margin-top:26px}
   .contact{padding-bottom:0}
-  .foot{position:static;margin:44px var(--pad) 0;flex-direction:column;gap:6px}
+  /* .ch is a flex row, so a static footer became a flex item squeezed beside
+     the content and pushed off the left edge. Give the row permission to wrap
+     and the footer a full line of its own. */
+  .ch{flex-wrap:wrap}
+  .ch-inner{flex:1 0 100%}
+  .foot{position:static;flex:1 0 100%;margin:40px var(--pad) 0;flex-direction:column;gap:6px}
   .contact-form{max-width:none}
 }
 
@@ -720,7 +730,11 @@ html[lang="en"] .ch-title{font-size:clamp(34px,5.6vw,94px); line-height:1.02; le
    is just another scroll position, so nothing ever stops and nothing snaps.
    ========================================================================== */
 .ch{background:none; --d:0; --k:0; min-height:0; padding-block:clamp(56px,8vh,96px); overflow:visible}
-.ch-pin{overflow:hidden}
+/* the pin needs a visible-overflow parent: an overflow:hidden ancestor
+   becomes the sticky scroll container and silently kills the pin, which left
+   a full empty screen between the thread and chapter 05. Clipping stays on
+   .pin-inner, which is where the ghost numeral lives. */
+.ch-pin{overflow:visible}
 .ch::after{opacity:.22}
 .ch:not(.ch-pin) .ch-inner{transform:translate3d(0,calc(var(--d) * 44px),0); will-change:transform}
 .ch:not(.ch-pin) .ch-head{transform:translate3d(0,calc(var(--d) * 20px),0)}
@@ -848,3 +862,17 @@ html[dir="ltr"] .hero-photo::after{
 /* the rail arrives with the story, not over the portrait */
 .rail{transition:opacity .5s var(--ease)}
 body:not(.past-hero) .rail{opacity:0; pointer-events:none}
+
+/* the contact chapter used to stack headline and form in one column and leave
+   the other half of the screen as bare field. Two columns, headline on one
+   side, the form on the other, so the last screen is as composed as the first. */
+@media (min-width:861px){
+  .contact .ch-head{grid-column:1;grid-row:1 / 3;align-self:center}
+  .contact .ch-body{grid-column:2;grid-row:1 / 3;align-self:center;justify-self:start;width:100%}
+  .contact .ch-title.big{max-width:16ch}
+}
+
+/* the ghost numeral in the last chapter drifts past the section edge and was
+   stretching the document, which left a strip of bare field under the footer
+   at the very end of the page. Nothing follows this chapter, so clip it. */
+.contact{overflow:hidden}

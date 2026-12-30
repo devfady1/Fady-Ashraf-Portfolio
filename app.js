@@ -243,6 +243,7 @@
         cp = Math.max(0, Math.min(1, cp));
         prism.style.setProperty('--ry', (24 + cp * 260).toFixed(1) + 'deg');
         prism.style.setProperty('--rz', (cp * 14 - 7).toFixed(1) + 'deg');
+        pin.style.setProperty('--pin', cp.toFixed(4));
       }
     });
   }
