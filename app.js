@@ -211,6 +211,10 @@
       if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
       if (railFill) railFill.style.height = (p * 100).toFixed(2) + '%';
       if (topbar) topbar.classList.toggle('on', y > 30);
+      // the rail only earns its place once the story has started: over the
+      // portrait its counters read as stray numbers on the paper
+      var heroEl = document.querySelector('.hero');
+      if (heroEl) document.body.classList.toggle('past-hero', y > heroEl.offsetHeight * 0.6);
 
       // current chapter = the one whose box contains the viewport middle
       var mid = y + window.innerHeight * 0.45;

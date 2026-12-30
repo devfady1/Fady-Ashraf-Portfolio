@@ -844,3 +844,7 @@ html[dir="ltr"] .hero-photo::after{
 /* contact head breathing room: Arabic descenders clear the lead */
 .contact .ch-title{margin-bottom:clamp(26px,3.2vw,42px); line-height:1.16}
 .contact .lead{margin-top:0}
+
+/* the rail arrives with the story, not over the portrait */
+.rail{transition:opacity .5s var(--ease)}
+body:not(.past-hero) .rail{opacity:0; pointer-events:none}
