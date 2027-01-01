@@ -373,9 +373,9 @@
     var A = centre(a), B = centre(b);
     var x = A.x + (B.x - A.x) * e;
     var y = A.y + (B.y - A.y) * e;
-    var s = 0.5 + 0.5 * e;
+    var s = 1.18 - 0.22 * e;
     chip.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
-    chip.style.opacity = (0.2 + 0.8 * Math.sin(Math.PI * p)).toFixed(3);
+    chip.style.opacity = (0.34 + 0.66 * Math.sin(Math.PI * p)).toFixed(3);
     chip.classList.add('on');
     var n = to.getAttribute('data-num');
     if (chipNum && n && chipNum.textContent !== n) chipNum.textContent = n;
