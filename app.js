@@ -310,6 +310,12 @@
       var k = Math.min(1, Math.abs(d));
       scenes[i].style.setProperty('--d', d.toFixed(4));
       scenes[i].style.setProperty('--k', k.toFixed(4));
+      // --kk reaches 1 at the boundary (half a screen away), where the numeral
+      // takes the frame; --k keeps ramping to the edge of the section
+      scenes[i].style.setProperty('--kk', Math.min(1, k * 2).toFixed(4));
+      // the numeral grows as its chapter leaves (typography zoom)
+      var grow = Math.max(0, Math.min(1.6, 0.55 - d));
+      scenes[i].style.setProperty('--ns', (1 + grow * 0.62).toFixed(4));
     }
     var h = document.documentElement.scrollHeight - vh;
     var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
@@ -327,4 +333,56 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   frame();
+})();
+
+
+/* ==========================================================================
+   SHARED ELEMENT — one token crosses each boundary.
+   It starts on the "next" line at the foot of the outgoing chapter, travels
+   and lands on the kicker number of the incoming one. One node, so it really
+   is the same object on both sides of the seam; the screens change behind it.
+   ========================================================================== */
+(function () {
+  var chip = document.getElementById('chip');
+  var chipNum = document.getElementById('chipNum');
+  if (!chip) return;
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[data-num]'));
+  if (secs.length < 2) return;
+  var queued = false;
+
+  function centre(el) {
+    var r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  function tick() {
+    queued = false;
+    var vh = window.innerHeight || 800;
+    var seam = null;
+    for (var i = 1; i < secs.length; i++) {
+      var top = secs[i].getBoundingClientRect().top;
+      if (top < vh * 0.98 && top > -vh * 0.18) { seam = i; break; }
+    }
+    if (seam === null) { chip.classList.remove('on'); return; }
+    var from = secs[seam - 1], to = secs[seam];
+    var a = from.querySelector('.next') || from.querySelector('.ch-inner') || from;
+    var b = to.querySelector('.k-num') || to.querySelector('.ch-head') || to;
+    var p = (vh * 0.92 - to.getBoundingClientRect().top) / (vh * 0.5);
+    p = p < 0 ? 0 : p > 1 ? 1 : p;
+    var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    var A = centre(a), B = centre(b);
+    var x = A.x + (B.x - A.x) * e;
+    var y = A.y + (B.y - A.y) * e;
+    var s = 0.5 + 0.5 * e;
+    chip.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
+    chip.style.opacity = (0.2 + 0.8 * Math.sin(Math.PI * p)).toFixed(3);
+    chip.classList.add('on');
+    var n = to.getAttribute('data-num');
+    if (chipNum && n && chipNum.textContent !== n) chipNum.textContent = n;
+  }
+
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  tick();
 })();
