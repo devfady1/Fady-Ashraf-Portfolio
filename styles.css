@@ -735,13 +735,27 @@ html[lang="en"] .ch-title{font-size:clamp(34px,5.6vw,94px); line-height:1.02; le
    a full empty screen between the thread and chapter 05. Clipping stays on
    .pin-inner, which is where the ghost numeral lives. */
 .ch-pin{overflow:visible}
-.ch::after{opacity:.22}
+.ch::after{
+  /* seamless blend: the column-rule layer also carries a soft lavender wash
+     that blooms as the chapter approaches a boundary and dies in the middle,
+     so one chapter dissolves into the next through light instead of cutting */
+  background-image:
+    radial-gradient(120% 92% at 50% 50%, rgba(214,216,255,.14), rgba(139,107,255,.075) 44%, transparent 74%),
+    repeating-linear-gradient(to left, var(--line-2) 0 1px, transparent 1px calc(100% / 12));
+  opacity:calc(.20 + var(--k) * .30);
+}
 .ch:not(.ch-pin) .ch-inner{transform:translate3d(0,calc(var(--d) * 44px),0); will-change:transform}
 .ch:not(.ch-pin) .ch-head{transform:translate3d(0,calc(var(--d) * 20px),0)}
 .ch:not(.ch-pin) .ch-body{transform:translate3d(0,calc(var(--d) * 58px),0)}
 .ch .ch-num{
-  transform:translate3d(0,calc(var(--d) * 260px),0);
-  opacity:calc(.92 - var(--k) * .18);
+  z-index:1;
+  /* typography zoom: the numeral grows as its chapter leaves, so it fills the
+     frame at the boundary and the next chapter's numeral comes in under it */
+  transform:translate3d(0,calc(var(--d) * 260px),0) scale(calc(1 + (.55 - var(--d)) * .52));
+  transform-origin:50% 88%;
+  opacity:calc(.88 - var(--k) * .08);
+  /* the edge of the numeral firms up as it takes over the frame */
+  -webkit-text-stroke-color:rgba(241,242,248,calc(.05 + var(--k) * .22));
   will-change:transform;
 }
 .ch .artifact{transform:translate3d(0,calc(var(--d) * -130px),0); will-change:transform}
