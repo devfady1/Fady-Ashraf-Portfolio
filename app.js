@@ -309,7 +309,26 @@
       var k = Math.min(1, Math.abs(d));
       scenes[i].style.setProperty('--d', d.toFixed(4));
       scenes[i].style.setProperty('--k', k.toFixed(4));
+      // the ghost numeral swells a little as its chapter leaves; the last
+      // chapter keeps the ending plain, so it never grows
+      var nl = i === scenes.length - 1 ? 0 : Math.min(1, Math.max(0, -d));
+      scenes[i].style.setProperty('--nl', nl.toFixed(4));
     }
+    // one seam, identical at every boundary: the wash peaks when a boundary
+    // sits in the middle of the screen and is gone half a screen either side.
+    // The boundary into the last chapter is left alone.
+    var wo = 0, wy = 0;
+    for (var s = 1; s < scenes.length - 1; s++) {
+      var sy = scenes[s].getBoundingClientRect().top;
+      var sd = Math.abs((sy - mid) / vh);
+      if (sd < 0.5) {
+        var t = 1 - sd / 0.5;
+        var o = t * t * (3 - 2 * t);
+        if (o > wo) { wo = o; wy = sy - mid; }
+      }
+    }
+    root.style.setProperty('--wo', wo.toFixed(3));
+    root.style.setProperty('--wy', wy.toFixed(1) + 'px');
     var h = document.documentElement.scrollHeight - vh;
     var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
     // the field drifts on a slow orbit: it never resets, it just moves
